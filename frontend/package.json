@@ -1,0 +1,41 @@
+{
+  "name": "nyumbahub-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.1",
+    "react-query": "^3.39.3",
+    "axios": "^1.6.2",
+    "@reduxjs/toolkit": "^2.0.1",
+    "react-redux": "^9.0.4",
+    "react-hook-form": "^7.49.2",
+    "react-hot-toast": "^2.4.1",
+    "recharts": "^2.10.1",
+    "date-fns": "^2.30.0",
+    "react-dropzone": "^14.2.3",
+    "react-camera-pro": "^1.3.1",
+    "ajv": "^8.12.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test"
+  },
+  "devDependencies": {
+    "react-scripts": "5.0.1"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

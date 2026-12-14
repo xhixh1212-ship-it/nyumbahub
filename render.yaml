@@ -1,0 +1,65 @@
+# Render Blueprint — New > Blueprint > pick this repo.
+# After the first deploy, set the two "sync: false" values (see README-RENDER.md).
+databases:
+  - name: nyumbahub-db
+    plan: free            # free Postgres expires after 30 days on Render; use "basic-256mb" or higher for real use
+    databaseName: nyumbahub
+    user: nyumbahub
+
+services:
+  - type: web
+    name: nyumbahub-api
+    runtime: node
+    rootDir: backend
+    plan: free            # free web services sleep when idle; use "starter" for real use
+    buildCommand: npm install
+    startCommand: npm run start:render
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nyumbahub-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false       # e.g. https://nyumbahub-web.onrender.com (exact origin, no trailing slash)
+      - key: SEED_DEMO
+        value: "false"    # set to "true" ONLY on a throwaway demo database
+      - key: MPESA_ENV
+        value: sandbox
+      # Optional integrations (features no-op without them):
+      - key: MPESA_CONSUMER_KEY
+        sync: false
+      - key: MPESA_CONSUMER_SECRET
+        sync: false
+      - key: MPESA_PASSKEY
+        sync: false
+      - key: MPESA_SHORTCODE
+        sync: false
+      - key: AT_API_KEY
+        sync: false
+      - key: AT_USERNAME
+        sync: false
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+
+  - type: web
+    name: nyumbahub-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_API_URL
+        sync: false       # e.g. https://nyumbahub-api.onrender.com/api
+    routes:
+      - type: rewrite     # single-page app: send every path to index.html
+        source: /*
+        destination: /index.html
